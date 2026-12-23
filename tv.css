@@ -5,7 +5,7 @@ html{font-size:1vw;font-size:min(1vw,1.7778vh)}
 body{background:#121117;color:#fff6e8;font-family:Outfit,system-ui,sans-serif;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
 #tela{position:relative;width:100rem;height:56.25rem;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3a2230,#1b1820 55%,#121117)}
 #fundo{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-45deg,rgba(255,201,60,.05) 0 2.4rem,rgba(0,0,0,0) 2.4rem 4.8rem);-webkit-mask-image:linear-gradient(transparent 60%,#000);mask-image:linear-gradient(transparent 60%,#000)}
-.rosto{flex:none;display:block;width:3rem;height:3rem;border-radius:50%;background:url(../pizza/img/rostos.webp?v=3) 0 0/1800% 100%}
+.rosto{flex:none;display:block;width:3rem;height:3rem;border-radius:50%;background:url(../turma/rostos.webp?v=1) 0 0/2800% 100%}
 /* sala */
 #entra{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center}
 #cx{display:flex;gap:3.6rem;align-items:center;width:88rem;padding:3.2rem 3.8rem;border-radius:3rem;background:#fff6e8;color:#22161c;box-shadow:0 2rem 5rem rgba(0,0,0,.5);border:.5rem solid #ffc93c}

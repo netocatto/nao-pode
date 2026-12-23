@@ -3,7 +3,7 @@
   if (!/^X[A-Z0-9]{4}$/.test(cod)) { location.replace('../entrar/'); return; }
   var NOMES = ['Time Azul', 'Time Laranja'], CORES = ['#2f80ed', '#ff8a1f'];
   function le(k) { try { return localStorage.getItem(k); } catch (e) { return null; } } function vibra(x) { try { navigator.vibrate && navigator.vibrate(x); } catch (e) { } }
-  b = le('np_b') || ELENCO[Math.floor(Math.random() * ELENCO.length)][0];
+  b = (Sessao.temBoneco() && Sessao.boneco()) || le('np_b') || ELENCO[Math.floor(Math.random() * ELENCO.length)][0];
   var C = Rede.Celular({ view: function (x) { if (!v || x.n !== v.n) quem = false; v = x; if (troca && v.e === 'sala') return; troca = false; b = v.b; mostra(); }, rede: function (t) { if ($('rede')) $('rede').textContent = t; }, fora: function (t) { entrada(t); } });
   C.banco().then(function (db) { Sessao.segue(db, cod); }, function () { });
   function acorda() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () { }); } catch (e) { } } document.addEventListener('visibilitychange', function () { if (!document.hidden) acorda(); });
@@ -13,7 +13,7 @@
     chave = ''; v = null; poe('entrada', '<div><form id="f"><div class="logo">' + placa() + '</div><h1>Não Pode</h1><label for="nome">Seu nome</label><input id="nome" maxlength="14" autocomplete="off" value="' + esc(Sessao.nome()) + '"><label>Seu boneco</label><div class="bon">' + ELENCO.map(function (e) { return '<button type="button" data-b="' + e[0] + '" aria-label="' + e[1] + '" aria-pressed="' + (e[0] === b) + '">' + rosto(e[0]) + '</button>'; }).join('') + '</div><div id="pe"><p class="erro" id="er" role="status">' + esc(erro || '') + '</p><button class="vai">Entrar</button></div></form></div>');
     $('f').onclick = function (e) { var x = e.target.closest('[data-b]'); if (!x) return; b = x.dataset.b; [].forEach.call(document.querySelectorAll('[data-b]'), function (y) { y.setAttribute('aria-pressed', y === x); }); };
     $('f').onsubmit = function (e) {
-      e.preventDefault(); var n = Sessao.limpaNome($('nome').value), bt = document.querySelector('.vai'); if (!n) { $('er').textContent = 'Digite seu nome.'; return $('nome').focus(); } Sessao.nome(n); try { localStorage.setItem('np_b', b); } catch (x) { } bt.disabled = true; $('er').textContent = ''; acorda(); troca = false;
+      e.preventDefault(); var n = Sessao.limpaNome($('nome').value), bt = document.querySelector('.vai'); if (!n) { $('er').textContent = 'Digite seu nome.'; return $('nome').focus(); } Sessao.nome(n); try { localStorage.setItem('np_b', b); Sessao.boneco(b); } catch (x) { } bt.disabled = true; $('er').textContent = ''; acorda(); troca = false;
       C.entra(cod, b, n).then(function () { Sessao.lembra(cod); }, function (x) { if ($('er')) { $('er').textContent = x.message; bt.disabled = false; } });
     };
   }

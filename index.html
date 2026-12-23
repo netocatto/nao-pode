@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Não Pode</title>
+<link rel="stylesheet" href="tv.css?v=1">
+</head>
+<body>
+<main id="tela">
+  <div id="fundo" aria-hidden="true"></div>
+  <section id="jogo" hidden>
+    <header id="topo"><span id="vol"></span></header>
+    <div id="quem"><small id="q1"></small><b id="q2"></b><span id="q3"></span></div>
+    <div id="relogio" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="arco" cx="50" cy="50" r="44"/></svg><b id="seg"></b><small>segundos</small></div>
+    <div id="feed"></div>
+    <aside id="placar"></aside>
+    <p id="canto">netocatto.github.io/entrar<b id="cod2"></b></p>
+    <div id="buzina" hidden><div>BUZINA!</div><p id="bz"></p></div>
+  </section>
+  <section id="fim" hidden></section>
+  <section id="entra"><div id="cx"><div><div id="qr"></div><div id="cod"></div><small>Ou abra netocatto.github.io/entrar e digite o código</small></div><div><h1><span id="logo"></span>Não Pode</h1><p id="hist">Quem está na vez vê uma palavra no celular e descreve para o time adivinhar, <b>sem falar as 5 palavras proibidas</b>, sem gestos e sem sons. O outro time vê a mesma carta e aperta a buzina se escapar alguma.</p><p id="conf"></p><p id="txt">Abrindo a sala…</p><div id="turma"></div></div></div></section>
+  <button id="cheia" type="button" aria-label="Tela cheia" title="Tela cheia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="abre" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fecha" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+  <button id="menu" type="button">Voltar ao menu</button>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../pizza/firebase-config.js"></script>
+<script src="../pizza/elenco.js"></script>
+<script src="../entrar/sessao.js?v=15"></script>
+<script src="cartas.js?v=1"></script>
+<script src="regras.js?v=1"></script>
+<script src="comum.js?v=1"></script>
+<script src="rede.js?v=1"></script>
+<script src="../entrar/qrcode.js"></script>
+<script src="som.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+</body>
+</html>
